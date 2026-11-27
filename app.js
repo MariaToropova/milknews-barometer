@@ -183,7 +183,12 @@
     try {
       const response = await fetch(`${endpoint}?t=${Date.now()}`, { cache: 'no-store' });
       if (!response.ok) throw Error();
-      live = await response.json();
+      const incoming = await response.json();
+      live = {
+        ...live,
+        ...incoming,
+        polls: { ...live.polls, ...(incoming.polls || {}) }
+      };
       localStorage.setItem('milknews-last-good', JSON.stringify(live));
       document.getElementById('connection').textContent = 'Данные обновлены';
       document.getElementById('statusDot').style.background = '#fff';
