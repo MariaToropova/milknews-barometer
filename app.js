@@ -185,9 +185,14 @@
       if (!response.ok) throw Error();
       const incoming = await response.json();
       live = {
+        ...initialData,
         ...live,
         ...incoming,
-        polls: { ...live.polls, ...(incoming.polls || {}) }
+        polls: {
+          ...structuredClone(initialData.polls),
+          ...(live.polls || {}),
+          ...(incoming.polls || {})
+        }
       };
       localStorage.setItem('milknews-last-good', JSON.stringify(live));
       document.getElementById('connection').textContent = 'Данные обновлены';
