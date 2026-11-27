@@ -173,6 +173,27 @@
 
   function restart() { scene = 0; step = 0; applyReveal(); }
 
+  function loadJsonp(url) {
+    return new Promise((resolve, reject) => {
+      const callback = `milknewsData_${Date.now()}_${Math.random().toString(36).slice(2)}`;
+      const script = document.createElement('script');
+      const timer = setTimeout(() => cleanup(new Error('JSONP timeout')), 10000);
+      const cleanup = error => {
+        clearTimeout(timer);
+        script.remove();
+        delete window[callback];
+        if (error) reject(error);
+      };
+      window[callback] = data => {
+        cleanup();
+        resolve(data);
+      };
+      script.onerror = () => cleanup(new Error('JSONP load failed'));
+      script.src = `${url}${url.includes('?') ? '&' : '?'}callback=${encodeURIComponent(callback)}&t=${Date.now()}`;
+      document.head.appendChild(script);
+    });
+  }
+
   async function refresh() {
     if (isDemo) {
       document.getElementById('connection').textContent = 'Демонстрационный режим · данные не сохраняются';
@@ -181,9 +202,7 @@
       return;
     }
     try {
-      const response = await fetch(`${endpoint}?t=${Date.now()}`, { cache: 'no-store' });
-      if (!response.ok) throw Error();
-      const incoming = await response.json();
+      const incoming = await loadJsonp(endpoint);
       live = {
         ...initialData,
         ...live,
