@@ -32,10 +32,10 @@
 .scene[data-scene="2"] .compare .bars{transform:translateY(-10px)}
 
 /* Scene 03: July and October forecast waves */
-.expectation-waves{height:49vh;padding:18px 26px 14px;position:relative;overflow:hidden}
+.expectation-waves{height:50.5vh;padding:18px 26px 14px;position:relative;overflow:hidden}
 .waves-caption{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:9px;color:var(--ink)}
 .waves-caption b{font-size:17px}.waves-caption span{font-size:12px;color:#61758a}
-.waves-chart{height:calc(100% - 32px);position:relative;display:grid;grid-template-rows:1fr 1fr 1fr 28px;gap:7px;padding-top:7px}
+.waves-chart{height:calc(100% - 32px);position:relative;display:grid;grid-template-rows:1fr 1fr 1fr 28px;gap:13px;padding-top:9px}
 .wave-row{display:grid;grid-template-columns:220px 1fr;min-height:0;align-items:stretch;transition:opacity .35s ease,transform .35s ease}
 .wave-meta{display:flex;flex-direction:column;justify-content:center;padding-right:18px}.wave-meta span{font-size:10px;color:var(--deep);font-weight:600;letter-spacing:.09em}.wave-meta strong{font-size:17px;margin:4px 0}.wave-meta small{font-size:11px;color:#61758a}
 .wave-bars{display:grid;grid-template-columns:repeat(18,1fr);align-items:end;gap:4px;border-bottom:1px solid var(--line);min-height:0;position:relative}
@@ -71,7 +71,8 @@
 .scene[data-scene="1"] .insight.compact.visible{top:73.5vh;transform:translateY(-50%)}
 .scene[data-scene="1"] .insight.compact b{font-size:38px;white-space:nowrap}
 .scene[data-scene="1"] .insight.compact span{max-width:none;line-height:1.35;white-space:nowrap}
-.scene[data-scene="1"] .insight-phase{display:none;align-items:center;gap:18px}
+.scene[data-scene="1"] .insight-phase{display:none;align-items:flex-end;gap:18px}
+.scene[data-scene="1"] .insight-phase span{padding-bottom:5px}
 .scene[data-scene="1"][data-current-step="2"] .insight-phase.phase-1,.scene[data-scene="1"][data-current-step="3"] .insight-phase.phase-2{display:flex}
 .methodology{margin-top:6px;text-align:right;color:#61758a;font-size:10px;line-height:1.25}
 .scene[data-scene="2"] .forecast,.scene[data-scene="3"] .forecast{height:49vh;padding:18px 26px 14px}
@@ -83,3 +84,4 @@
 .waves-caption>div{display:flex;align-items:baseline;gap:18px}.waves-caption small{font-size:10px;color:#61758a;font-weight:500;letter-spacing:0}
 .scene[data-scene="2"] .final-line,.scene[data-scene="3"] .final-line{font-size:18px}
 .scene[data-scene="2"] .final-line,.scene[data-scene="3"] .final-line{bottom:5.5vh}
+
