@@ -71,8 +71,8 @@
 .scene[data-scene="1"] .insight.compact.visible{top:73.5vh;transform:translateY(-50%)}
 .scene[data-scene="1"] .insight.compact b{font-size:38px;white-space:nowrap}
 .scene[data-scene="1"] .insight.compact span{max-width:none;line-height:1.35;white-space:nowrap}
-.scene[data-scene="1"] .insight-phase{display:none;align-items:flex-end;gap:18px}
-.scene[data-scene="1"] .insight-phase span{padding-bottom:5px}
+.scene[data-scene="1"] .insight-phase{display:none;align-items:baseline;gap:18px}
+.scene[data-scene="1"] .insight-phase span{padding-bottom:0}
 .scene[data-scene="1"][data-current-step="2"] .insight-phase.phase-1,.scene[data-scene="1"][data-current-step="3"] .insight-phase.phase-2{display:flex}
 .methodology{margin-top:6px;text-align:right;color:#61758a;font-size:10px;line-height:1.25}
 .scene[data-scene="2"] .forecast,.scene[data-scene="3"] .forecast{height:49vh;padding:18px 26px 14px}
