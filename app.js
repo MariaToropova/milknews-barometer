@@ -53,13 +53,14 @@
     return `<div class="wave-bars ${className}">${EXPECTATION_RANGES.map((label, index) => {
       const share = shares[index];
       const top = share === max && max > 0;
-      return `<i class="wave-bar ${top ? 'top' : ''}" style="--h:${Math.min(100, share / 25 * 100)}%" title="${safe(label)} — ${fmt(share)}%" aria-label="${safe(label)} — ${fmt(share)}%"><b>${fmt(share)}%</b></i>`;
+      return `<i class="wave-bar ${top ? 'top' : ''}" style="--h:${Math.min(92, share / 32 * 92)}%" title="${safe(label)} — ${fmt(share)}%" aria-label="${safe(label)} — ${fmt(share)}%"><b>${fmt(share)}%</b></i>`;
     }).join('')}</div>`;
   }
 
   function expectationWaves(july, octoberForecast, decemberCurrent, canShowDecember) {
+    const decemberLead = leadingRange(decemberCurrent);
     const decemberRow = canShowDecember
-      ? `<div class="wave-row december-wave stage-3"><div class="wave-meta"><span>ТЕКУЩАЯ СИТУАЦИЯ 03.12.2026</span><small>${decemberCurrent.participants} участников · цена на ферме</small></div>${waveBars(decemberCurrent, 'december-bars')}</div>`
+      ? `<div class="wave-row december-wave stage-3"><div class="wave-meta"><span>ТЕКУЩАЯ СИТУАЦИЯ 03.12.2026</span><small>${decemberCurrent.participants} участников · пик ${safe(decemberLead?.label || '—')}</small></div>${waveBars(decemberCurrent, 'december-bars')}</div>`
       : `<div class="wave-row december-wave stage-3"><div class="wave-meta"><span>ТЕКУЩАЯ СИТУАЦИЯ 03.12.2026</span><strong>Ожидаем результаты</strong><small>Цена на ферме</small></div><div class="wave-waiting">Данные пока не внесены</div></div>`;
     return `
       <div class="waves-caption"><div><b>Распределение ожиданий</b><small>Сырое молоко: 3,7% жир, 3,2% белок; цена на ферме, без НДС; ₽/кг</small></div><span>Доли участников, %</span></div>
@@ -254,3 +255,4 @@
   refresh();
   setInterval(refresh, 15000);
 })();
+
